@@ -1,6 +1,5 @@
 package com.example.jsoncomparison.data.model
 
-import com.example.jsoncomparison.data.adapter.AccountMoshiAdapter
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 import com.squareup.moshi.Moshi
@@ -44,11 +43,10 @@ data class EnterpriseAccountMoshi(
     @Json(name = "type") val type: String = "enterprise"
 ) : AccountMoshi()
 
-fun deserializeWithMoshi(jsonString: String): UserMoshi {
-    val moshi = Moshi.Builder()
-        .add(AccountMoshiAdapter())
-        .build()
-
+fun deserializeWithMoshi(
+    jsonString: String,
+    moshi: Moshi
+): UserMoshi {
     val adapter = moshi.adapter(UserMoshi::class.java)
     return adapter.fromJson(jsonString)!!
 }

@@ -76,13 +76,13 @@ dependencies {
 
     // Retrofit + OkHttp
     implementation(libs.retrofit)
-    implementation(libs.retrofit.converter.moshi)
     implementation(libs.okhttp)
     implementation(libs.okhttp.logging.interceptor)
 
     // Moshi
     implementation(libs.moshi)
     implementation(libs.moshi.kotlin)
+    implementation(libs.retrofit.converter.moshi)
     ksp(libs.moshi.codegen)
 
     // Kotlin Serialization

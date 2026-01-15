@@ -1,10 +1,13 @@
 package com.example.jsoncomparison
 
+import com.example.jsoncomparison.data.adapter.AccountMoshiAdapter
 import com.example.jsoncomparison.data.model.EnterpriseAccountMoshi
 import com.example.jsoncomparison.data.model.FreeAccountKS
 import com.example.jsoncomparison.data.model.PremiumAccountMoshi
 import com.example.jsoncomparison.data.model.deserializeWithKotlinSerialization
 import com.example.jsoncomparison.data.model.deserializeWithMoshi
+import com.squareup.moshi.Moshi
+import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -28,7 +31,7 @@ class UserDeserializationTest {
             }
         """.trimIndent()
 
-        val user = deserializeWithMoshi(json)
+        val user = deserializeWithMoshi(json, TestMoshiProvider.moshi)
 
         assertEquals("john_doe", user.username)
         assertEquals("john@example.com", user.email)
@@ -81,12 +84,27 @@ class UserDeserializationTest {
             }
         """.trimIndent()
 
-        val user = deserializeWithMoshi(json)
+        val user = deserializeWithMoshi(json, TestMoshiProvider.moshi)
 
         assertTrue(user.account is EnterpriseAccountMoshi)
 
         val account = user.account as EnterpriseAccountMoshi
         assertEquals("Big Corp Inc.", account.companyName)
         assertEquals(500, account.seatCount)
+    }
+}
+
+object TestMoshiProvider {
+
+    private val baseMoshi: Moshi by lazy {
+        Moshi.Builder()
+            .add(KotlinJsonAdapterFactory())
+            .build()
+    }
+    val moshi: Moshi by lazy {
+        Moshi.Builder()
+            .add(AccountMoshiAdapter(baseMoshi))
+            .add(KotlinJsonAdapterFactory())
+            .build()
     }
 }
